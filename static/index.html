@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パスキー デモ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #555;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            margin-top: 8px;
+        }
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .user-info {
+            text-align: center;
+        }
+        .user-info h2 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .user-info p {
+            color: #666;
+            margin: 4px 0;
+        }
+        .hidden {
+            display: none;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: #e9ecef;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .tab:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+        .tab:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+        .tab.active {
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔐 パスキー デモ</h1>
+
+    <!-- Auth Section -->
+    <div id="auth-section">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('register')">新規登録</button>
+            <button class="tab" onclick="showTab('login')">ログイン</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="card">
+            <div class="form-group">
+                <label for="reg-username">ユーザー名</label>
+                <input type="text" id="reg-username" placeholder="example_user" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="reg-displayname">表示名（任意）</label>
+                <input type="text" id="reg-displayname" placeholder="山田 太郎">
+            </div>
+            <button class="btn-primary" onclick="register()">パスキーを登録</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="card hidden">
+            <div class="form-group">
+                <label for="login-username">ユーザー名</label>
+                <input type="text" id="login-username" placeholder="example_user" autocomplete="username">
+            </div>
+            <button class="btn-primary" onclick="login()">パスキーでログイン</button>
+        </div>
+    </div>
+
+    <!-- User Section -->
+    <div id="user-section" class="hidden">
+        <div class="card user-info">
+            <h2 id="user-displayname"></h2>
+            <p>ユーザー名: <span id="user-username"></span></p>
+            <p>登録日: <span id="user-created"></span></p>
+        </div>
+        <button class="btn-danger" onclick="logout()">ログアウト</button>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
