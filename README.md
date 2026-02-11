@@ -1,54 +1,79 @@
-# パスキー サンプルアプリケーション
+# Passkey Sample Application
 
-Go (Gin) + SQLite3 を使用したパスキー（WebAuthn/FIDO2）認証のサンプルアプリケーションです。
+A sample application demonstrating Passkey (WebAuthn/FIDO2) authentication using Go (Gin) + SQLite3.
 
-## 技術スタック
+## Tech Stack
 
-- **バックエンド**: Go 1.21+ / Gin フレームワーク
-- **認証ライブラリ**: go-webauthn/webauthn
-- **データベース**: SQLite3 (modernc.org/sqlite - CGO不要)
-- **フロントエンド**: HTML/JavaScript (バニラJS)
+- **Backend**: Go 1.21+ / Gin framework
+- **Authentication Library**: go-webauthn/webauthn
+- **Database**: SQLite3 (modernc.org/sqlite - no CGO required)
+- **Frontend**: HTML/JavaScript (Vanilla JS)
 
-## セットアップ
+## Setup
 
 ```bash
-# 依存関係のインストール
+# Install dependencies
 go mod tidy
 
-# サーバー起動
+# Start server
 go run main.go
 ```
 
-サーバーが起動したら、ブラウザで http://localhost:8080 にアクセスしてください。
+Once the server is running, open http://localhost:8080 in your browser.
 
-## 使い方
+## Usage
 
-### 新規登録
-1. 「新規登録」タブを選択
-2. ユーザー名を入力（表示名は任意）
-3. 「パスキーを登録」ボタンをクリック
-4. ブラウザのパスキー作成ダイアログに従って認証
+### Registration
+1. Select the "Register" tab
+2. Enter a username (display name is optional)
+3. Click the "Register Passkey" button
+4. Follow the browser's passkey creation dialog
 
-### ログイン
-1. 「ログイン」タブを選択
-2. 登録済みのユーザー名を入力
-3. 「パスキーでログイン」ボタンをクリック
-4. ブラウザのパスキー認証ダイアログに従って認証
+### Login
+1. Select the "Login" tab
+2. Enter your registered username
+3. Click the "Login with Passkey" button
+4. Follow the browser's passkey authentication dialog
 
-## API エンドポイント
+## API Endpoints
 
-| メソッド | パス | 説明 |
-|---------|------|------|
-| GET | / | メインページ |
-| POST | /api/register/begin | 登録オプション生成 |
-| POST | /api/register/finish | 登録完了 |
-| POST | /api/login/begin | ログインチャレンジ生成 |
-| POST | /api/login/finish | ログイン検証 |
-| GET | /api/me | 現在のユーザー情報取得 |
-| POST | /api/logout | ログアウト |
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | / | Main page |
+| POST | /api/register/begin | Generate registration options |
+| POST | /api/register/finish | Complete registration |
+| POST | /api/login/begin | Generate login challenge |
+| POST | /api/login/finish | Verify login |
+| GET | /api/me | Get current user info |
+| POST | /api/logout | Logout |
 
-## 注意事項
+## ER Diagram
 
-- このサンプルは開発・学習目的です
-- 本番環境では適切なセッションシークレットを設定してください
-- HTTPS環境での使用を推奨します（localhost以外）
+```mermaid
+erDiagram
+    users ||--o{ credentials : "has"
+
+    users {
+        TEXT id PK "UUID"
+        TEXT username UK "Username"
+        TEXT display_name "Display Name"
+        DATETIME created_at "Created At"
+    }
+
+    credentials {
+        BLOB id PK "Credential ID"
+        TEXT user_id FK "User ID"
+        BLOB public_key "Public Key"
+        TEXT attestation_type "Attestation Type"
+        BLOB aaguid "Authenticator ID"
+        INTEGER sign_count "Sign Counter"
+        INTEGER flags "Flags"
+        DATETIME created_at "Created At"
+    }
+```
+
+## Notes
+
+- This sample is for development and learning purposes
+- Set an appropriate session secret for production environments
+- HTTPS is recommended for non-localhost environments
